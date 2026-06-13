@@ -1,14 +1,13 @@
 import { useDesignStore } from '../store/design'
 import { THEMES } from '../themes/palettes'
+import { PATTERN_INFO } from '../data/patternInfo'
+import PatternInfoPanel from './PatternInfoPanel'
 import type { PatternType } from '../types'
 
-const PATTERNS: { value: PatternType; label: string }[] = [
-  { value: 'spiral',  label: '🌀 螺旋' },
-  { value: 'fractal', label: '🌳 分形树' },
-  { value: 'wave',    label: '🌊 波浪' },
-  { value: 'circles', label: '⭕ 圆环' },
-  { value: 'noise',   label: '🎲 噪声场' },
-]
+const PATTERNS = PATTERN_INFO.map(p => ({
+  value: p.type as PatternType,
+  label: `${p.emoji} ${p.label}`,
+}))
 
 export default function Sidebar() {
   const store = useDesignStore()
@@ -29,6 +28,9 @@ export default function Sidebar() {
           ))}
         </div>
       </div>
+
+      {/* Pattern Info */}
+      <PatternInfoPanel />
 
       {/* Theme */}
       <div>
